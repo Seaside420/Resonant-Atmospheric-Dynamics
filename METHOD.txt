@@ -1,0 +1,41 @@
+Resonant Atmospheric Dynamics — model structure
+Author: Rikki D. Scott · Framework: Solattice · ORCID 0009-0005-6439-9190
+This document records the structure of the model for attribution and
+reproducibility. It intentionally describes the method rather than the
+implementation.
+1. Representation of the atmosphere
+The troposphere is represented as a set of quasi-stationary wave rings at
+fixed latitudes. At each ring, the wave pattern is a standing wave with a
+wave number determined by the ring's circumference and the maximum synoptic
+system size (~2600 km):
+Ring (approx. latitude)	Circumference (km)	Circumference / 2600 km	Wave-number window
+Equator (~10°)	~40,075	~15.4	14–18
+Mid (~30°)	~34,700	~13.3	10–14
+High (~60°)	~20,040	~7.7	6–10
+Wave number therefore decreases with latitude, as expected from geometry.
+2. Rotation
+The full wave pattern advances at the lunar synodic period (29.5306 days).
+The rings counter-rotate: the mid-latitude ring advances eastward while the
+equatorial and high-latitude rings advance westward. (Exact assignment recorded
+in the model implementation.)
+3. Coupling between rings
+Troughs on adjacent rings are coupled by nearest-longitude matching. The
+resulting coupling lines indicate frontal zones: a front is predicted where a
+coupling line crosses a location, and no front is predicted where no line
+reaches. This rule has been applied in testing without failure to date.
+4. Prediction of low-pressure centers
+The midpoint between the surrounding high-pressure centers on the rings
+(the "inter-high midpoint") is predicted to coincide with an observed
+low-pressure centre. This rule has been checked daily over the test period.
+5. Output
+For a given (location, date), the model outputs:
+a category: HIGH / LOW / NEUTRAL
+a signed percentage expressing the strength of the predicted anomaly
+6. Validation status
+A forward test has been conducted over approximately 3 months at Auckland /
+Hauraki Gulf, New Zealand (and global locations), with predictions made in 
+advance and logged. Aformal scoring against climatology and persistence baselines, 
+and against a held-out period, is in preparation. Interpretive hypotheses 
+(counter-rotation, post-forcing relaxation, and a possible long-term adaptation 
+of the atmosphere to its tidal forcing) are discussed in the accompanying manuscript 
+and are not required for the predictive result.
