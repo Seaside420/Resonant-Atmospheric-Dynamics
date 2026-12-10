@@ -22,11 +22,11 @@ in the model implementation.)
 Troughs on adjacent rings are coupled by nearest-longitude matching. The
 resulting coupling lines indicate frontal zones: a front is predicted where a
 coupling line crosses a location, and no front is predicted where no line
-reaches. This rule has been applied in testing without failure to date.
+reaches.
 4. Prediction of low-pressure centers
 The midpoint between the surrounding high-pressure centers on the rings
 (the "inter-high midpoint") is predicted to coincide with an observed
-low-pressure centre. This rule has been checked daily over the test period.
+low-pressure centre.
 5. Output
 For a given (location, date), the model outputs:
 a category: HIGH / LOW / NEUTRAL
